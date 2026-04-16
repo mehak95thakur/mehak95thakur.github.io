@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mehak Thakur — Data Analyst</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary-fixed-dim": "#718bff",
+          "on-secondary-container": "#d9c8ff",
+          "secondary-container": "#5516be",
+          "surface-container-highest": "#192540",
+          "on-primary-container": "#001867",
+          "background": "#060e20",
+          "secondary": "#ac8aff",
+          "on-surface-variant": "#a3aac4",
+          "surface-container": "#0f1930",
+          "surface": "#060e20",
+          "outline": "#6d758c",
+          "primary-dim": "#3e65ff",
+          "on-primary-fixed": "#000000",
+          "surface-container-low": "#091328",
+          "outline-variant": "#40485d",
+          "surface-container-high": "#141f38",
+          "primary": "#97a9ff",
+          "on-secondary": "#280067",
+          "tertiary-fixed-dim": "#00e5ee",
+          "on-tertiary": "#006165",
+          "tertiary-fixed": "#00f4fe",
+          "primary-container": "#859aff",
+          "primary-fixed": "#859aff",
+          "inverse-primary": "#134af1",
+          "secondary-fixed-dim": "#ceb9ff",
+          "on-surface": "#dee5ff",
+          "surface-bright": "#1f2b49",
+          "secondary-dim": "#8455ef",
+          "on-background": "#dee5ff",
+          "tertiary": "#a1faff",
+          "tertiary-dim": "#00e5ee",
+          "surface-variant": "#192540"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        fontFamily: {
+          "headline": ["Manrope"],
+          "body": ["Inter"],
+          "label": ["Space Grotesk"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .glass-card {
+    background: rgba(25, 37, 64, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .ghost-border {
+    outline: 1px solid rgba(64, 72, 93, 0.25);
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, #97a9ff 0%, #3e65ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .neon-glow {
+    box-shadow: 0 0 40px -10px rgba(151, 169, 255, 0.35);
+  }
+  .timeline-dot {
+    width: 10px;
+    height: 10px;
+    background: #97a9ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(151,169,255,0.6);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .skill-pill {
+    transition: all 0.2s ease;
+  }
+  .skill-pill:hover {
+    border-color: rgba(151, 169, 255, 0.5);
+    background: rgba(151, 169, 255, 0.08);
+    color: #dee5ff;
+  }
+  .project-card {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .fade-up-1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-up-2 { animation-delay: 0.25s; opacity: 0; }
+  .fade-up-3 { animation-delay: 0.4s; opacity: 0; }
+  .fade-up-4 { animation-delay: 0.55s; opacity: 0; }
+
+  /* Nav active underline */
+  .nav-link { position: relative; padding-bottom: 4px; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: #97a9ff;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+  .nav-link.active::after { width: 100%; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30 antialiased">
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/50 backdrop-blur-xl border-b border-white/[0.04] shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
+  <div class="flex justify-between items-center px-6 md:px-10 py-4 max-w-7xl mx-auto">
+    <a href="#hero" class="text-xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#97a9ff] to-[#3e65ff] font-headline">
+      MEHAK.DA
+    </a>
+    <div class="hidden md:flex gap-8 items-center">
+      <a href="#about"      class="nav-link font-label font-bold uppercase text-xs tracking-widest text-on-surface-variant hover:text-white transition-colors">About</a>
+      <a href="#skills"     class="nav-link font-label font-bold uppercase text-xs tracking-widest text-on-surface-variant hover:text-white transition-colors">Skills</a>
+      <a href="#projects"   class="nav-link font-label font-bold uppercase text-xs tracking-widest text-on-surface-variant hover:text-white transition-colors">Projects</a>
+      <a href="#experience" class="nav-link font-label font-bold uppercase text-xs tracking-widest text-on-surface-variant hover:text-white transition-colors">Experience</a>
+      <a href="#contact"    class="nav-link font-label font-bold uppercase text-xs tracking-widest text-on-surface-variant hover:text-white transition-colors">Contact</a>
+    </div>
+    <a href="mailto:mahekthakur48@gmail.com" class="bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed font-label font-bold uppercase text-xs tracking-widest px-5 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(151,169,255,0.35)] active:scale-95 transition-all">
+      Hire Me
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section id="hero" class="relative min-h-screen flex flex-col items-center justify-center pt-20 overflow-hidden">
+  <!-- Ambient blobs -->
+  <div class="absolute top-[-15%] left-[-10%] w-[480px] h-[480px] bg-primary/10 blur-[160px] rounded-full pointer-events-none"></div>
+  <div class="absolute bottom-[-10%] right-[-5%] w-[560px] h-[560px] bg-tertiary/8 blur-[200px] rounded-full pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full grid lg:grid-cols-12 gap-12 items-center py-20">
+    <!-- Left: Text -->
+    <div class="lg:col-span-7 flex flex-col space-y-7">
+      <div class="inline-flex items-center gap-3 bg-surface-container/50 border border-outline-variant/20 px-4 py-1.5 rounded-full w-fit fade-up fade-up-1">
+        <span class="flex h-2 w-2 rounded-full bg-tertiary animate-pulse"></span>
+        <span class="font-label text-xs uppercase tracking-[0.2em] text-tertiary">Open to Opportunities</span>
+      </div>
+
+      <div class="space-y-3 fade-up fade-up-2">
+        <h1 class="font-headline font-extrabold text-6xl md:text-8xl lg:text-[90px] tracking-tighter leading-[0.88] text-on-surface">
+          Mehak<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-fixed-dim to-secondary">Thakur.</span>
+        </h1>
+        <p class="max-w-lg text-on-surface-variant text-lg font-light leading-relaxed pt-1">
+          Turning raw data into meaningful decisions. An
+          <span class="text-on-surface font-semibold">Aspiring Data Analyst</span>
+          with a passion for building tools that make information work harder.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-4 pt-2 fade-up fade-up-3">
+        <a href="#projects" class="bg-gradient-to-r from-primary to-primary-dim text-on-primary-fixed px-9 py-3.5 rounded-full font-headline font-bold text-sm uppercase tracking-widest hover:neon-glow hover:scale-[1.02] active:scale-[0.97] transition-all duration-300">
+          View Projects
+        </a>
+        <a href="#contact" class="glass-card border border-outline-variant/25 hover:border-primary/40 text-on-surface px-9 py-3.5 rounded-full font-headline font-bold text-sm uppercase tracking-widest hover:bg-white/5 active:scale-[0.97] transition-all duration-300">
+          Get in Touch
+        </a>
+      </div>
+
+      <!-- Core competencies chips -->
+      <div class="pt-8 fade-up fade-up-4">
+        <span class="font-label text-[10px] text-outline uppercase tracking-widest block mb-3">Core Competencies</span>
+        <div class="flex flex-wrap gap-2.5">
+          <div class="bg-secondary-container/20 px-3 py-1.5 rounded-lg border border-secondary/15">
+            <span class="font-label text-xs text-secondary">Data Analytics</span>
+          </div>
+          <div class="bg-surface-container-highest/40 px-3 py-1.5 rounded-lg border border-outline-variant/20">
+            <span class="font-label text-xs text-on-surface-variant">Python</span>
+          </div>
+          <div class="bg-surface-container-highest/40 px-3 py-1.5 rounded-lg border border-outline-variant/20">
+            <span class="font-label text-xs text-on-surface-variant">Data Visualization</span>
+          </div>
+          <div class="bg-surface-container-highest/40 px-3 py-1.5 rounded-lg border border-outline-variant/20">
+            <span class="font-label text-xs text-on-surface-variant">SQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Stats card -->
+    <div class="lg:col-span-5 relative fade-up fade-up-3">
+      <div class="relative glass-card ghost-border rounded-2xl p-8 space-y-6 neon-glow">
+        <!-- Top badge -->
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-label text-[10px] text-tertiary uppercase tracking-widest">Analyst Profile</span>
+          <span class="material-symbols-outlined text-tertiary text-base" style="font-variation-settings:'FILL' 1;">insights</span>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Stat row -->
+          <div class="flex gap-4">
+            <div class="flex-1 bg-surface-container-low/60 rounded-xl p-5 border border-outline-variant/15">
+              <span class="font-headline text-4xl font-black text-primary">2+</span>
+              <p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Years of<br/>Coding</p>
+            </div>
+            <div class="flex-1 bg-surface-container-low/60 rounded-xl p-5 border border-outline-variant/15">
+              <span class="font-headline text-4xl font-black text-tertiary">4</span>
+              <p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Certifi-<br/>cations</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex-1 bg-surface-container-low/60 rounded-xl p-5 border border-outline-variant/15">
+              <span class="font-headline text-4xl font-black text-secondary">2</span>
+              <p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Projects<br/>Delivered</p>
+            </div>
+            <div class="flex-1 bg-surface-container-low/60 rounded-xl p-5 border border-outline-variant/15">
+              <span class="font-headline text-4xl font-black text-on-surface">BS</span>
+              <p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Computer<br/>Science</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="flex items-center gap-2 pt-2 border-t border-outline-variant/15">
+          <span class="material-symbols-outlined text-outline text-sm">location_on</span>
+          <span class="font-label text-xs text-on-surface-variant">Karachi, Sindh · Pakistan</span>
+        </div>
+      </div>
+
+      <!-- Decorative corners -->
+      <div class="absolute -top-6 -right-6 w-32 h-32 border-t-2 border-r-2 border-primary/20 rounded-tr-3xl -z-10"></div>
+      <div class="absolute -bottom-6 -left-6 w-32 h-32 border-b-2 border-l-2 border-secondary/20 rounded-bl-3xl -z-10"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ ABOUT ══════════════════════ -->
+<section id="about" class="relative py-28 overflow-hidden">
+  <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/8 blur-[120px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      <!-- Left: Intro text -->
+      <div class="lg:col-span-7">
+        <span class="font-label text-tertiary text-xs tracking-[0.3em] uppercase block mb-5">About Me</span>
+        <h2 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter leading-[0.92] mb-8">
+          Turning Data into<br/>
+          <span class="text-gradient">Clear Decisions.</span>
+        </h2>
+        <p class="font-body text-lg text-on-surface-variant leading-relaxed max-w-xl mb-6">
+          I'm a Computer Science student at Sukkur IBA University with a strong focus on data analytics, 
+          Python programming, and building practical tools that solve real problems. Whether it's scraping 
+          and ranking job listings or designing an interactive Excel dashboard, I care about making data 
+          accessible and actionable.
+        </p>
+        <p class="font-body text-base text-on-surface-variant leading-relaxed max-w-xl">
+          Beyond technical work, I currently teach Engineering Mathematics at Beacon Light College — 
+          a role that keeps my problem-solving skills sharp and my communication crisp. I'm driven by 
+          curiosity and always looking for the next challenge.
+        </p>
+      </div>
+
+      <!-- Right: Education card -->
+      <div class="lg:col-span-5">
+        <div class="glass-card ghost-border rounded-2xl p-8 space-y-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-lg">school</span>
+            </div>
+            <span class="font-label text-xs uppercase tracking-widest text-primary">Education</span>
+          </div>
+
+          <div class="border-l-2 border-primary/30 pl-6 space-y-1">
+            <h3 class="font-headline font-bold text-xl text-on-surface">B.Sc. Computer Science</h3>
+            <p class="font-label text-sm text-on-surface-variant">Sukkur IBA University</p>
+            <p class="font-label text-xs text-outline mt-1">Aug 2023 — May 2027 (Expected)</p>
+          </div>
+
+          <div class="pt-2 border-t border-outline-variant/15">
+            <span class="font-label text-[10px] uppercase tracking-widest text-outline block mb-3">Languages Spoken</span>
+            <div class="flex gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-xs border border-outline-variant/20">Urdu</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-xs border border-outline-variant/20">Sindhi</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-xs border border-outline-variant/20">English</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SKILLS ══════════════════════ -->
+<section id="skills" class="py-28 relative">
+  <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-tertiary/5 blur-[150px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+      <div>
+        <span class="font-label text-tertiary text-xs tracking-[0.3em] uppercase block mb-4">What I Work With</span>
+        <h2 class="font-headline text-4xl md:text-5xl font-bold tracking-tighter">Technical Skills</h2>
+        <p class="text-on-surface-variant mt-3 max-w-md text-sm leading-relaxed">A focused toolkit built through projects, coursework, and hands-on experimentation.</p>
+      </div>
+    </div>
+
+    <!-- Bento grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- Languages -->
+      <div class="glass-card ghost-border rounded-2xl p-7 hover:bg-white/[0.03] transition-all duration-500 group">
+        <div class="flex items-center gap-4 mb-7">
+          <div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary">code</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold">Languages</h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Python</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">C++</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Java</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">SQL</span>
+        </div>
+      </div>
+
+      <!-- Data Analytics -->
+      <div class="glass-card ghost-border rounded-2xl p-7 hover:bg-white/[0.03] transition-all duration-500 group">
+        <div class="flex items-center gap-4 mb-7">
+          <div class="w-11 h-11 rounded-full bg-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-secondary">analytics</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold">Data Analytics</h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Pandas</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">NumPy</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">FastAPI</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Pydantic</span>
+        </div>
+      </div>
+
+      <!-- Visualization -->
+      <div class="glass-card ghost-border rounded-2xl p-7 hover:bg-white/[0.03] transition-all duration-500 group">
+        <div class="flex items-center gap-4 mb-7">
+          <div class="w-11 h-11 rounded-full bg-tertiary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-tertiary">bar_chart</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold">Visualization</h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Tableau</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Power BI</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Matplotlib</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Seaborn</span>
+        </div>
+      </div>
+
+      <!-- Database & Office — wider card -->
+      <div class="glass-card ghost-border rounded-2xl p-7 hover:bg-white/[0.03] transition-all duration-500 group md:col-span-2 lg:col-span-2">
+        <div class="flex items-center gap-4 mb-7">
+          <div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary">storage</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold">Databases & Productivity</h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">SQL</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Microsoft Excel</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Microsoft PowerPoint</span>
+          <span class="skill-pill px-4 py-2 rounded-full bg-surface-container font-label text-xs text-on-surface-variant border border-white/[0.06]">Microsoft Word</span>
+        </div>
+      </div>
+
+      <!-- Currently Learning -->
+      <div class="glass-card ghost-border rounded-2xl p-7 group relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent pointer-events-none"></div>
+        <div class="flex items-center gap-4 mb-7">
+          <div class="w-11 h-11 rounded-full bg-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-secondary">rocket_launch</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold">Currently Learning</h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-4 py-2 rounded-full bg-secondary-container/20 font-label text-xs text-secondary border border-secondary/20">Machine Learning</span>
+          <span class="px-4 py-2 rounded-full bg-secondary-container/20 font-label text-xs text-secondary border border-secondary/20">Data Cleaning</span>
+          <span class="px-4 py-2 rounded-full bg-secondary-container/20 font-label text-xs text-secondary border border-secondary/20">EDA Techniques</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PROJECTS ══════════════════════ -->
+<section id="projects" class="py-28 relative">
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-secondary/5 blur-[180px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="mb-16">
+      <span class="font-label text-tertiary text-xs tracking-[0.3em] uppercase block mb-4">What I've Built</span>
+      <h2 class="font-headline text-4xl md:text-5xl font-bold tracking-tighter">Projects</h2>
+      <p class="text-on-surface-variant mt-3 max-w-lg text-sm leading-relaxed">A selection of projects where I've applied analytical thinking and software engineering to build tools with real utility.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Project 1: Smart Job Finder -->
+      <div class="project-card glass-card ghost-border rounded-2xl p-8 group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-dim opacity-60"></div>
+
+        <div class="flex items-start justify-between mb-6">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary">search</span>
+          </div>
+          <a href="https://github.com/Mehak95thakur" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-1 font-label text-xs text-outline hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+            GitHub
+          </a>
+        </div>
+
+        <h3 class="font-headline text-2xl font-bold text-on-surface mb-3">Smart Job Finder</h3>
+        <p class="font-body text-on-surface-variant text-sm leading-relaxed mb-6">
+          An automated job aggregation tool that scrapes listings from multiple sources, 
+          scores them by relevance using a custom algorithm, and presents them through a 
+          clean web interface — saving hours of manual job hunting.
+        </p>
+
+        <!-- Key highlights -->
+        <ul class="space-y-2 mb-7">
+          <li class="flex items-start gap-2 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-tertiary text-sm mt-0.5" style="font-variation-settings:'FILL' 1;">check_circle</span>
+            Async backend with real-time data processing and schema validation
+          </li>
+          <li class="flex items-start gap-2 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-tertiary text-sm mt-0.5" style="font-variation-settings:'FILL' 1;">check_circle</span>
+            Custom scoring engine ranking roles by user-defined relevance criteria
+          </li>
+          <li class="flex items-start gap-2 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-tertiary text-sm mt-0.5" style="font-variation-settings:'FILL' 1;">check_circle</span>
+            Secure credential handling via environment configuration
+          </li>
+        </ul>
+
+        <!-- Tech stack -->
+        <div>
+          <span class="font-label text-[10px] uppercase tracking-widest text-outline block mb-3">Tech Stack</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">Python</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">FastAPI</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">Pandas</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">NumPy</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">HTTPX</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">Jinja2</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">Pydantic</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Sales Dashboard -->
+      <div class="project-card glass-card ghost-border rounded-2xl p-8 group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-tertiary to-tertiary-dim opacity-60"></div>
+
+        <div class="flex items-start justify-between mb-6">
+          <div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-tertiary">leaderboard</span>
+          </div>
+          <span class="flex items-center gap-1 font-label text-xs text-outline">
+            <span class="material-symbols-outlined text-sm">table_chart</span>
+            Excel Dashboard
+          </span>
+        </div>
+
+        <h3 class="font-headline text-2xl font-bold text-on-surface mb-3">Sales Performance & Profitability Dashboard</h3>
+        <p class="font-body text-on-surface-variant text-sm leading-relaxed mb-6">
+          An interactive Excel dashboard built to analyze a multi-dimensional sales dataset. 
+          Designed for business decision-makers, it surfaces KPIs, regional trends, 
+          and product-level insights through dynamic charts and slicers.
+        </p>
+
+        <ul class="space-y-2 mb-7">
+          <li class="flex items-start gap-2 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-tertiary text-sm mt-0.5" style="font-variation-settings:'FILL' 1;">check_circle</span>
+            KPI tracking: Total Revenue, Profit Margin, and Sales Growth
+          </li>
+          <li class="flex items-start gap-2 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-tertiary text-sm mt-0.5" style="font-variation-settings:'FILL' 1;">check_circle</span>
+            Regional and product-category analysis using Pivot Tables
+          </li>
+          <li class="flex items-start gap-2 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-tertiary text-sm mt-0.5" style="font-variation-settings:'FILL' 1;">check_circle</span>
+            Customer segmentation and sales representative performance metrics
+          </li>
+        </ul>
+
+        <div>
+          <span class="font-label text-[10px] uppercase tracking-widest text-outline block mb-3">Tech Stack</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">Microsoft Excel</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">Pivot Tables</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">Data Modeling</span>
+            <span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label text-xs border border-outline-variant/20">Dynamic Charts</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ EXPERIENCE ══════════════════════ -->
+<section id="experience" class="py-28 relative">
+  <div class="absolute top-0 right-0 w-[380px] h-[380px] bg-primary/8 blur-[130px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="mb-16">
+      <span class="font-label text-tertiary text-xs tracking-[0.3em] uppercase block mb-4">Background</span>
+      <h2 class="font-headline text-4xl md:text-5xl font-bold tracking-tighter">Experience &amp; Credentials</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Left: Work experience -->
+      <div class="lg:col-span-7 space-y-6">
+        <h3 class="font-label text-xs uppercase tracking-widest text-outline mb-6">Work Experience</h3>
+
+        <!-- Experience item -->
+        <div class="glass-card ghost-border rounded-2xl p-7 hover:bg-surface-container/60 transition-all duration-500">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-primary">school</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                <h4 class="font-headline font-bold text-lg text-on-surface">Engineering Mathematics Teacher</h4>
+                <span class="font-label text-xs text-tertiary bg-tertiary/10 px-2.5 py-1 rounded-full whitespace-nowrap">Mar 2026 – Present</span>
+              </div>
+              <p class="font-label text-sm text-primary mb-3">Beacon Light College</p>
+              <p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                Teaching Engineering Mathematics to college students, breaking down complex concepts into 
+                approachable lessons. Focused on building problem-solving intuition and analytical thinking 
+                among students.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <h3 class="font-label text-xs uppercase tracking-widest text-outline mb-6 mt-10">Activities &amp; Achievements</h3>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 glass-card ghost-border rounded-xl p-5">
+            <div class="timeline-dot mt-1.5"></div>
+            <div>
+              <p class="font-body text-sm text-on-surface font-medium">Organized Sports Gala 2026</p>
+              <p class="font-label text-xs text-on-surface-variant mt-0.5">Sukkur IBA University</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 glass-card ghost-border rounded-xl p-5">
+            <div class="timeline-dot mt-1.5"></div>
+            <div>
+              <p class="font-body text-sm text-on-surface font-medium">Stall Organizer — Rozgaar Mela</p>
+              <p class="font-label text-xs text-on-surface-variant mt-0.5">Sukkur IBA University · Event coordination &amp; visitor engagement</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Certifications -->
+      <div class="lg:col-span-5 space-y-5">
+        <h3 class="font-label text-xs uppercase tracking-widest text-outline mb-6">Certifications</h3>
+
+        <div class="glass-card ghost-border rounded-xl p-5 flex items-center gap-4 hover:bg-surface-container/60 transition-colors duration-300">
+          <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-secondary text-base">workspace_premium</span>
+          </div>
+          <div>
+            <p class="font-body text-sm font-semibold text-on-surface">Excel Basics for Data Analysis</p>
+            <p class="font-label text-xs text-on-surface-variant">IBM</p>
+          </div>
+        </div>
+
+        <div class="glass-card ghost-border rounded-xl p-5 flex items-center gap-4 hover:bg-surface-container/60 transition-colors duration-300">
+          <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-primary text-base">workspace_premium</span>
+          </div>
+          <div>
+            <p class="font-body text-sm font-semibold text-on-surface">Crash Course on Python</p>
+            <p class="font-label text-xs text-on-surface-variant">Google</p>
+          </div>
+        </div>
+
+        <div class="glass-card ghost-border rounded-xl p-5 flex items-center gap-4 hover:bg-surface-container/60 transition-colors duration-300">
+          <div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-tertiary text-base">workspace_premium</span>
+          </div>
+          <div>
+            <p class="font-body text-sm font-semibold text-on-surface">Introduction to Python</p>
+            <p class="font-label text-xs text-on-surface-variant">DataCamp</p>
+          </div>
+        </div>
+
+        <div class="glass-card ghost-border rounded-xl p-5 flex items-center gap-4 hover:bg-surface-container/60 transition-colors duration-300">
+          <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-secondary text-base">workspace_premium</span>
+          </div>
+          <div>
+            <p class="font-body text-sm font-semibold text-on-surface">CIT Course</p>
+            <p class="font-label text-xs text-on-surface-variant">Sukkur IBA University</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CONTACT ══════════════════════ -->
+<section id="contact" class="py-28 relative">
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/8 blur-[150px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <!-- Left: Heading -->
+      <div>
+        <span class="font-label text-tertiary text-xs tracking-[0.3em] uppercase block mb-5">Let's Connect</span>
+        <h2 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter leading-[0.9] mb-6">
+          Ready to<br/>
+          <span class="text-gradient">Collaborate?</span>
+        </h2>
+        <p class="text-on-surface-variant text-base leading-relaxed max-w-sm mb-10">
+          Whether it's a data project, an internship opportunity, or just a conversation — 
+          I'm always open to hearing from you.
+        </p>
+
+        <!-- Contact links -->
+        <div class="space-y-4">
+          <a href="mailto:mahekthakur48@gmail.com" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+              <span class="material-symbols-outlined text-primary text-base">mail</span>
+            </div>
+            <span class="font-label text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">mahekthakur48@gmail.com</span>
+          </a>
+          <a href="tel:+923347301748" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+              <span class="material-symbols-outlined text-secondary text-base">phone</span>
+            </div>
+            <span class="font-label text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">+92 334 7301748</span>
+          </a>
+          <a href="https://github.com/Mehak95thakur" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center group-hover:bg-tertiary/20 transition-colors">
+              <span class="material-symbols-outlined text-tertiary text-base">code_blocks</span>
+            </div>
+            <span class="font-label text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">github.com/Mehak95thakur</span>
+          </a>
+          <a href="https://linkedin.com/in/mehak-thakurr" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+              <span class="material-symbols-outlined text-primary text-base">person</span>
+            </div>
+            <span class="font-label text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">linkedin.com/in/mehak-thakurr</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: CTA card -->
+      <div class="glass-card ghost-border rounded-[2rem] p-10 neon-glow relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+
+        <h3 class="font-headline text-2xl font-bold mb-2">Send a Message</h3>
+        <p class="font-body text-sm text-on-surface-variant mb-8">I'll get back to you within 24 hours.</p>
+
+        <div class="space-y-4">
+          <div>
+            <label class="font-label text-xs uppercase tracking-widest text-outline block mb-2">Your Name</label>
+            <input type="text" placeholder="Jane Smith"
+              class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 font-body text-sm text-on-surface placeholder:text-outline focus:border-primary/50 focus:outline-none transition-colors"/>
+          </div>
+          <div>
+            <label class="font-label text-xs uppercase tracking-widest text-outline block mb-2">Email Address</label>
+            <input type="email" placeholder="jane@example.com"
+              class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 font-body text-sm text-on-surface placeholder:text-outline focus:border-primary/50 focus:outline-none transition-colors"/>
+          </div>
+          <div>
+            <label class="font-label text-xs uppercase tracking-widest text-outline block mb-2">Message</label>
+            <textarea rows="4" placeholder="Tell me about your project or opportunity..."
+              class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 font-body text-sm text-on-surface placeholder:text-outline focus:border-primary/50 focus:outline-none transition-colors resize-none"></textarea>
+          </div>
+          <a href="mailto:mahekthakur48@gmail.com"
+             class="block w-full text-center bg-gradient-to-r from-primary to-primary-dim text-on-primary-fixed font-headline font-bold text-sm uppercase tracking-widest px-8 py-4 rounded-full hover:neon-glow hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 mt-2">
+            Send Message
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer class="border-t border-white/[0.05] bg-surface-container-low">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-10 flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-[#97a9ff] to-[#3e65ff] font-headline">
+      MEHAK.DA
+    </div>
+    <div class="flex gap-8">
+      <a href="https://github.com/Mehak95thakur" target="_blank" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-colors">GitHub</a>
+      <a href="https://linkedin.com/in/mehak-thakurr" target="_blank" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-colors">LinkedIn</a>
+      <a href="mailto:mahekthakur48@gmail.com" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-tertiary transition-colors">Email</a>
+    </div>
+    <p class="font-label text-xs uppercase tracking-widest text-outline">
+      © 2026 Mehak Thakur · Aspiring Data Analyst
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a.nav-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
